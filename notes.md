@@ -103,3 +103,18 @@ So a new file does not replace an old file, and a bad file name from the user ca
 It blocks PHP files in this folder, so a bad script cannot run. It also stops people from seeing the list of files.
 4. Which PHP settings limit upload size? 
 upload_max_filesize and post_max_size in php.ini control PHP upload size. upload_max_filesize limits the maximum size of a single uploaded file, while post_max_size limits the total size of the entire POST request (including all files and form data), so post_max_size must be larger than upload_max_filesize. memory_limit should also be at least as large as post_max_size if the script processes the file in memory.
+
+
+
+## Task 7: attack table
+| # | What I did | What happened | Code that stopped it |
+| 1 | 	Added title <img src=x onerror=alert(1)> | Shown as text, no alert | e($ev["title"]) in events.php |
+| 2 | Opened events.php?q=<script>alert(1)</script> | Shown as text in search box | e($q) in events.php |
+| 3 | Typed delete.php in address bar | 405, no data changed | if ($_SERVER["REQUEST_METHOD"] !== "POST") in delete.php |
+| 4 | Sent delete POST with id=abc | "That event does not exist", no data changed | filter_var($_POST["id"], FILTER_VALIDATE_INT) in delete.php |
+| 5 | Uploaded 2 MB image | Size message, nothing saved | $file["size"] > 1_000_000 in add.php |
+| 6 | Uploaded text file renamed to .png | Image message, nothing saved | finfo and getimagesize() in add.php |
+| 7 | Opened data/events.json and uploads/ | 403 for both | data/.htaccess and Options -Indexes in uploads/.htaccess |
+| 8 | Opened api/events.php?id=1%20OR%201=1 | 404 with JSON error | filter_var($_GET["id"], FILTER_VALIDATE_INT) in api/events.php |
+ 
+Something I would still improve (hint: CSRF tokens for forms, login for the admin pages, a real database): ...
