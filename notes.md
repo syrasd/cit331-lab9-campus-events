@@ -11,3 +11,24 @@ array_map(), array_filter() and array_reduce().
 It needs a function which compares two items. <=> returns -1 if left is smaller, 0 if both are same, and 1 if left is bigger.
 5. Why is an array of records the same shape as JSON? 
 JSON is also a list of objects, and every object has keys and values. In PHP it is a list of associative arrays. So they look same.
+
+
+ 
+## Task 2: storage
+1. What does LOCK_EX do and why does a web application need it?
+It locks the file while PHP is writing. Other writer must wait. Many users can use the website at same time, so we need it. 
+2. What does loadEvents return when the file is damaged? Why not let the error show? 
+It returns an empty array. So the page does not crash. Also the error can show private details of our server to the user.
+3. Why is the data folder blocked with .htaccess? 
+So nobody can open events.json in the browser and see our data. PHP can still read it.
+4. What did the test page print for each row? 
+|Step|	|Result|
+Events before - 6
+Next id - 7
+Saved with a temporary event - yes
+Events while the temporary one exists - 7
+findEvent(7) found it - yes
+Restored the original list - yes
+Events after restoring - 6
+5. What would happen to the data if two visitors saved at the same instant without a lock? 
+Both can write at same time. The file can become damaged, or the data can get mixed or lost.
