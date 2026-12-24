@@ -51,3 +51,17 @@ The format is year-month-day, and month and day always have 2 digits. So the ord
 So only our own messages can show. If we print $_GET["msg"] directly, a person can put a script in the URL and it will run in the browser. This is XSS attack.
 4. Which array functions calculate the statistics?
 count(), array_filter(), array_column(), array_sum() and array_count_values().
+
+
+
+## Task 4: add
+1. What is Post-Redirect-Get and which problem does it solve? 
+After the form is saved by POST, the server sends the user to a normal GET page. So when the user presses F5, the form is not sent again and no duplicate event is made.
+2. Which function validated the seats? What does it return for "ten"? 
+filter_var() with FILTER_VALIDATE_INT. For "ten" it returns false.
+3. How is the date validated (two checks)? 
+First, it must be a real date in YYYY-MM-DD form. Second, it must not be in the past.
+4. What was the message when I changed the category value in DevTools? 
+"Choose a category from the list." The value Hacking is not in the CATEGORIES list, so in_array() returns false.
+5. Where should text be escaped: when it is saved or when it is printed? Why? 
+When it is printed. We save the real text as it is. Different outputs (HTML, CSV, JSON) need different escaping.
