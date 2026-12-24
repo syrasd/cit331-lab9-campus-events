@@ -84,3 +84,22 @@ Content-Type tells the browser this is a CSV file. Content-Disposition tells the
 basename() keeps only the file name and removes the folder path. So nobody can delete a file from another folder.
 4. What does fputcsv do for a value that contains a comma? 
 It puts the value inside double quotes. So it stays in one cell.
+
+
+
+ 
+## Task 6: upload
+| Test | Result |
+| Normal PNG | 	Saved with a random name, thumbnail shows |
+| File over 1 MB | 	Refused, size message, nothing saved |
+| fake.jpg (really text) | Refused, "real JPG, PNG or WEBP image" message |
+| shell.png (really PHP) | 	Refused, same image message |
+ 
+1. Why is the real type checked with finfo and not with the file name or the browser's type? 
+The user can change the file name and the browser type. finfo reads the content inside the file.
+2. Why does the file get a random name? 
+So a new file does not replace an old file, and a bad file name from the user cannot harm the server.
+3. What does .htaccess in uploads protect against?
+It blocks PHP files in this folder, so a bad script cannot run. It also stops people from seeing the list of files.
+4. Which PHP settings limit upload size? 
+upload_max_filesize and post_max_size in php.ini control PHP upload size. upload_max_filesize limits the maximum size of a single uploaded file, while post_max_size limits the total size of the entire POST request (including all files and form data), so post_max_size must be larger than upload_max_filesize. memory_limit should also be at least as large as post_max_size if the script processes the file in memory.
