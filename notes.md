@@ -32,3 +32,22 @@ Restored the original list - yes
 Events after restoring - 6
 5. What would happen to the data if two visitors saved at the same instant without a lock? 
 Both can write at same time. The file can become damaged, or the data can get mixed or lost.
+
+
+
+## Task 3: list
+| Address | Events shown |
+| category=Workshop | 2 |
+| when=upcoming | 4 |
+| when=past | 2 |
+| q=lab | 3 |
+| category=Talk&when=past | 0 |
+ 
+1. What does `use ($category, $when, $q, $today)` do in the filter function? 
+It gives these outside variables to the function. Without use, the function cannot see them.
+2. Why is the date compared as a string ("2027-01-12" < "2027-02-01") and why does this work?
+The format is year-month-day, and month and day always have 2 digits. So the order of text is same as order of dates.
+3. Why are the flash messages looked up in an array instead of printed?
+So only our own messages can show. If we print $_GET["msg"] directly, a person can put a script in the URL and it will run in the browser. This is XSS attack.
+4. Which array functions calculate the statistics?
+count(), array_filter(), array_column(), array_sum() and array_count_values().
