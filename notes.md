@@ -65,3 +65,22 @@ First, it must be a real date in YYYY-MM-DD form. Second, it must not be in the 
 "Choose a category from the list." The value Hacking is not in the CATEGORIES list, so in_array() returns false.
 5. Where should text be escaped: when it is saved or when it is printed? Why? 
 When it is printed. We save the real text as it is. Different outputs (HTML, CSV, JSON) need different escaping.
+
+
+
+## Task 5: delete and export
+|Address|	    |Status|	    |What the page shows|
+|events.php|	    200	      The events list
+|delete.php|       405	      405 Method Not Allowed message
+nonexistent.php	    404	      Not Found page
+data/events.json	403	      Forbidden page
+export.php	        200	      A CSV file is downloaded
+ 
+1. Why must delete use POST? 
+A GET link can be opened by mistake, by the browser or by a search bot. Then data is deleted. POST is for actions which change data.
+2. What do the two headers in export.php do? 
+Content-Type tells the browser this is a CSV file. Content-Disposition tells the browser to download it and gives the file name.
+3. Why does delete.php use basename() before unlink()? 
+basename() keeps only the file name and removes the folder path. So nobody can delete a file from another folder.
+4. What does fputcsv do for a value that contains a comma? 
+It puts the value inside double quotes. So it stays in one cell.
